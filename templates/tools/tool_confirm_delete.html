@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="form-container">
+    <h1>Delete AI Tool</h1>
+    <div class="alert alert-danger">
+        <p><strong>WARNING:</strong> This action cannot be undone!</p>
+        <p>Are you sure you want to permanently delete <strong>{{ tool.name }}</strong> and all related comments and news articles?</p>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger btn-block">Delete Forever</button>
+            <a href="{% url 'tools:tool_detail' tool.pk %}" class="btn btn-secondary btn-block" style="margin-top:10px;">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

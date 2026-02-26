@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechPulse</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<header class="site-header">
+    <div class="container">
+        <h1><a href="/">TechPulse</a></h1>
+        <nav>
+            <a href="/">Tools</a>
+            <a href="/news/">News</a>
+            <a href="/add-tool/">Add Tool</a>
+        </nav>
+        <form class="nav-search" method="get" action="{% url 'tools:tool_search' %}">
+            <input type="text" name="q" placeholder="Search tools...">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+</header>
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+    <div class="container">
+        <p>&copy; 2026 TechPulse. All rights reserved.</p>
+    </div>
+</footer>
+</body>
+</html>

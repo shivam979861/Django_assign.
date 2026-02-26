@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero section -->
+<section class="hero">
+    <div class="container">
+        <h2>Welcome to TechPulse</h2>
+        <p>Browse and discover the latest AI tools curated for you.</p>
+    </div>
+</section>
+
+{% if search_query %}
+<p class="search-results">Results for: <strong>{{ search_query }}</strong> ({{ tools|length }} found)</p>
+{% endif %}
+
+<div class="tool-grid">
+    {% for tool in tools %}
+        <div class="tool-card">
+            <h2><a href="{% url 'tools:tool_detail' tool.pk %}">{{ tool.name }}</a></h2>
+            <p class="tool-company"><strong>{{ tool.company }}</strong></p>
+            <p class="tool-category">{{ tool.category }}</p>
+            <p class="tool-views">Views: {{ tool.view_count }}</p>
+            <p class="tool-description">{{ tool.description|truncatewords:20 }}</p>
+            <div class="card-actions">
+                {% if tool.website %}
+                    <a href="{{ tool.website }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit Site</a>
+                {% endif %}
+                <a href="{% url 'tools:tool_detail' tool.pk %}" class="btn btn-secondary btn-sm">View</a>
+            </div>
+        </div>
+    {% empty %}
+        <p class="no-results">No tools found. <a href="{% url 'tools:tool_list' %}">View all</a></p>
+    {% endfor %}
+</div>
+{% endblock %}

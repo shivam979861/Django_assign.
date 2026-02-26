@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>News Articles</h1>
+{% for article in articles %}
+    <div class="article">
+        <h3>{{ article.title }}</h3>
+        <p class="pub-date"><strong>Published:</strong> {{ article.published_date }}</p>
+        <p>{{ article.content|truncatewords:50 }}</p>
+        <a href="{{ article.source_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Read full article</a>
+    </div>
+{% empty %}
+    <p>No news articles available.</p>
+{% endfor %}
+{% endblock %}

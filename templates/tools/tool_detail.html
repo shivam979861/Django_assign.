@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="tool-detail container">
+    <div class="detail-header">
+        <h1>{{ tool.name }}</h1>
+        {% if user.is_staff %}
+        <div class="admin-actions">
+             <a href="{% url 'tools:tool_edit' tool.pk %}" class="btn btn-primary">Edit</a>
+             <a href="{% url 'tools:tool_delete' tool.pk %}" class="btn btn-danger">Delete</a>
+        </div>
+        {% endif %}
+    </div>
+    <div class="detail-body">
+        <div class="tool-info">
+            <p><strong>Company:</strong> {{ tool.company }}</p>
+            <p><strong>Category:</strong> {{ tool.category }}</p>
+            <p class="tool-views">Views: {{ tool.view_count }}</p>
+            <p class="tool-description">{{ tool.description }}</p>
+            {% if tool.website %}
+            <p><a href="{{ tool.website }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit Official Website</a></p>
+            {% endif %}
+        </div>
+        <div class="news-section">
+            <h2>Related News Articles</h2>
+            {% for article in news_articles %}
+            <div class="article">
+                <h3>{{ article.title }}</h3>
+                <p class="pub-date"><strong>Published:</strong> {{ article.published_date }}</p>
+                <p>{{ article.content|truncatewords:40 }}</p>
+                <a href="{{ article.source_link }}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Read full article →</a>
+            </div>
+            {% empty %}
+            <p>No related news articles yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+    <!-- comments and form remain but styled classes -->
+    <div class="comments-section">
+        <h2>User Comments ({{ comments|length }})</h2>
+        {% for comment in comments %}
+        <div class="comment">
+            <p class="comment-author">{{ comment.author }}</p>
+            <p class="comment-date">{{ comment.created_at|date:'M d, Y' }}</p>
+            <p class="comment-text">{{ comment.text }}</p>
+        </div>
+        {% empty %}
+        <p>No comments yet. Be the first!</p>
+        {% endfor %}
+    </div>
+    <div class="comment-form">
+        <h3>Leave Your Feedback</h3>
+        <form method="post" action="{% url 'tools:add_comment' tool.pk %}">
+            {% csrf_token %}
+            {{ comment_form.author }}
+            {{ comment_form.email }}
+            {{ comment_form.text }}
+            <button type="submit" class="btn btn-primary btn-block">Submit Comment</button>
+            <p class="small-text">Comments are moderated before appearing on the site.</p>
+        </form>
+    </div>
+</div>
+{% endblock %}
